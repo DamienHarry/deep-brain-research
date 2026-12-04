@@ -1,0 +1,19 @@
+{
+  "question": "Which measurements distinguish fringe spacing from fringe visibility in the supplied notes?",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Illustrative double-slit classroom note",
+      "doi": "",
+      "scope": "user excerpt",
+      "text": "In the small-angle approximation the adjacent bright-fringe spacing is wavelength times screen distance divided by slit separation."
+    },
+    {
+      "id": "S2",
+      "title": "Illustrative detector note",
+      "doi": "",
+      "scope": "user excerpt",
+      "text": "Visibility is (I_max - I_min)/(I_max + I_min). Determine the extrema from the same local fringe pair and report the background subtraction used."
+    }
+  ]
+}
