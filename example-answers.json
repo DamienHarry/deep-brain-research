@@ -1,0 +1,10 @@
+{
+  "deepseek": {
+    "draft": "The small-angle model describes “adjacent bright-fringe spacing” [S1]. Contrast needs extrema from a local pair [S2].",
+    "peer_review": "The spacing formula is described in [S1]. The record numbered S9 is missing [S2]."
+  },
+  "kimi": {
+    "draft": "The spacing depends on geometry [S1]. Visibility is “independent of the background” [S2]. An extra reference is needed [S9].",
+    "peer_review": "Check the background subtraction when using the local extrema [S2]."
+  }
+}
