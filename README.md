@@ -1,8 +1,37 @@
 # Deep Brain Research
 
-Find papers through Crossref, inspect exactly what evidence is available, then optionally ask DeepSeek and Kimi to write independent drafts and critique each other.
+**Two drafts cite four different labels. How many papers do they share?** Audit saved model answers offline, inspect source overlap, then trace the labels back to excerpts. You can also search Crossref or request a live review from DeepSeek and Kimi.
 
-物理文献检索、证据清单与双模型互审。示例可以离线运行。
+[**Try the interactive report**](https://damienharry.github.io/DamienHarry/projects/deep-brain-research/examples/overlap.html#en) · [Example input](example-overlap.json) · [Download the source](https://github.com/DamienHarry/deep-brain-research/archive/refs/heads/main.zip) · [中文指南](README.zh-CN.md)
+
+## Try removing one source
+
+Choose **Show smallest set**. Both drafts drop from two DOI groups to one. **Restore all**, then remove row 02. Only the first draft falls short.
+
+[![The shared row S1 and S4 has been removed. Both drafts now have only one group left.](examples/overlap-en.png)](https://damienharry.github.io/DamienHarry/projects/deep-brain-research/examples/overlap.html#en)
+
+The last column gives the remaining DOI counts for DeepSeek and Kimi, in that order.
+
+| Remove | Labels | Left |
+| --- | --- | --- |
+| Log | S1, S4 | **1, 1** |
+| Filter | S2 | 1, 2 |
+| Exposure | S3 | 2, 1 |
+
+The calibration log uses a bare identifier in one place and a DOI link in another. They refer to one key. With a minimum of two, **one of the three** possible single removals puts both drafts below the minimum. All the drafts and identifiers in this example are fictional teaching data.
+
+Use Python 3.8+ from the extracted source folder. These examples use the standard library, make no requests and read no API credentials.
+
+```sh
+python research.py overlap example-overlap.json --minimum 2 --labels --text
+python research.py overlap example-overlap.json --minimum 2 --html report.html
+```
+
+Open `report.html` locally. It works without a network connection. Use a fresh filename. Add `--labels` if the reader needs the S numbers. The first command shows them. The second produces an anonymous report. [How grouping, privacy and exit codes work](OVERLAP.md).
+
+For a saved review, pass a single JSON file containing `question`, `sources` and `responses`. With separate files, use `python research.py overlap evidence.json answers.json --minimum 2 --drop 1 --check`. By default you get JSON. Use `--text` for a short report or `--zh` for Chinese. The saved review includes peer critiques. Only the original drafts contribute to the overlap counts.
+
+**Scope.** Two DOIs can describe related work, and two drafts can use different excerpts from one record. This measures dependence on cited identifiers. Read the papers before making a judgment about a claim.
 
 ## Test a saved review offline
 
@@ -23,7 +52,7 @@ Replay recomputes citation labels from the text. The second draft cites
 missing source `S9`, so the example prints the report and exits **1**.
 Each draft and critique separates IDs with excerpts, metadata-only records,
 unknown IDs and no citations. Any of the last three conditions triggers
-`--check`. This is a review queue, not a verdict about scientific support.
+`--check`. Review the flagged citations against the source text.
 A valid replay exits 0 by default. Bad plan or replay input exits 2.
 
 Use a file like [example-answers.json](example-answers.json), or an existing
@@ -55,7 +84,7 @@ python research.py search "double slit interference visibility" --limit 5 > evid
 python research.py inspect evidence.json
 ```
 
-The first two commands are offline. Search sends the query to Crossref and returns deposited bibliographic metadata and abstracts when available. You can add short excerpts you are entitled to use and label them `user excerpt`. The bundled optics notes are illustrative, with no invented papers or DOIs.
+The first two commands are offline. Search sends the query to Crossref and returns deposited bibliographic metadata and abstracts when available. You can add short excerpts you are entitled to use and label them `user excerpt`. The original `example.json` contains classroom notes without DOIs. The overlap exercise uses deliberately fictional DOI-shaped identifiers.
 
 ## Live peer review
 
@@ -69,7 +98,7 @@ This is an application integrating independently hosted models. It distributes n
 
 ## License
 
-[MIT](./LICENSE).
+[MIT](https://github.com/DamienHarry/deep-brain-research/blob/main/LICENSE).
 
 ## Project history
 

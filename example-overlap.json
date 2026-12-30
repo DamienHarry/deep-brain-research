@@ -1,0 +1,20 @@
+{
+  "teaching_example": true,
+  "question": "What do these fictional optics lab notes say about calibration and exposure?",
+  "sources": [
+    {"id": "S1", "title": "Classroom notes on calibration", "doi": "10.0000/Demo-Cal", "scope": "user excerpt", "text": "The class recorded a baseline before each run."},
+    {"id": "S2", "title": "Classroom notes on filters", "doi": "10.0000/demo-filter", "scope": "user excerpt", "text": "The trial used a neutral-density filter."},
+    {"id": "S3", "title": "Classroom notes on exposure", "doi": "10.0000/demo-time", "scope": "user excerpt", "text": "Both images were exposed for the same time."},
+    {"id": "S4", "title": "Classroom notes on calibration", "doi": "https://doi.org/10.0000/demo-cal", "scope": "user excerpt", "text": "The original baseline readings are transcribed in the log."}
+  ],
+  "responses": {
+    "deepseek": {
+      "draft": "The class took baseline readings [S1] and used a filter [S2].",
+      "peer_review": "The two images used equal exposure times [S3]."
+    },
+    "kimi": {
+      "draft": "The exposure times match [S3]. The log contains baseline readings [S4].",
+      "peer_review": "The filter is mentioned in [S2]. The log description refers to the baseline [S4]."
+    }
+  }
+}

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Shared citations · Deep Brain Research</title>
+<style>
+:root{color-scheme:light;--page:#f6f6f1;--ink:#183231;--sub:#475e59;--card:#fff;--soft:#f2f6f2;--rule:#d5deda;--line:#92a59e;--a:#036351;--at:#dcf5eb;--b:#335997;--bt:#e6effe;--warn:#893313;--hint:#fff1dd;--focus:#245ccb;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--page)}
+main{max-width:1048px;margin:auto;padding:0 34px 54px}
+header,.brand,.tools,.controls,.header,.title,.side,.stat{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.title,.header,header,.side{justify-content:space-between}
+header{padding:20px 0 18px;border-bottom:1px solid var(--rule);font-weight:690}
+.brand{letter-spacing:-.025em}
+svg{display:block;color:var(--a)}
+h1,h2,p,h3,figure{margin:0}
+h1,h2,h3{line-height:1.22;letter-spacing:-.033em}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:0}
+h1{font:580 clamp(33px,4vw,46px)/1.12 Georgia,"Noto Serif CJK SC",serif;letter-spacing:-.039em;margin:9px 0 12px}
+h2{font-size:22px}
+p{color:var(--sub)}
+button{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:620 14px/1.45 system-ui;min-height:40px;padding:8px 15px;cursor:pointer}
+button:hover{border-color:var(--ink);background:var(--soft)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button[disabled]{opacity:.65;cursor:default}
+button.primary{background:#045d50;color:#fff;border-color:#045d50}
+button.primary:hover{background:#004139}
+[hidden]{display:none!important}
+.top{padding:26px 0 23px}
+.kicker{font:650 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--a)}
+.alert{font-weight:590;color:var(--warn);background:var(--hint);border:1px solid currentColor;margin-top:14px;border-radius:7px;padding:9px 14px}
+.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.1fr);gap:13px}
+.stat{justify-content:space-between;border:1px solid var(--rule);background:var(--card);padding:18px 21px;border-radius:12px;gap:13px}
+.stat strong{font-size:16px;font-weight:650}
+.metric,.stat b{font-variant-numeric:tabular-nums}
+.metric{font-weight:690;font-size:29px;letter-spacing:-.025em;line-height:1.2}
+.metric small{font-weight:520;font-size:19px;color:var(--sub)}
+.pieces{display:flex;gap:4px;width:100%}
+.pieces i{height:7px;flex:1;border-radius:2px;background:currentColor}
+.pieces .gone{background:transparent;border:1px dashed currentColor}
+.pieces .none{background:var(--rule)}
+#aBox,.a{color:var(--a)}
+#bBox,.b{color:var(--b)}
+.outcome{background:var(--ink);color:var(--page);align-content:center;display:grid;gap:4px}
+.outcome strong{font-size:19px;line-height:1.35}
+.outcome p{font-size:14px;color:inherit}
+.outcome.warn{background:var(--hint);color:var(--warn);border-color:currentColor}
+.sheet,.loss{background:var(--card);border:1px solid var(--rule);border-radius:13px;margin-top:17px;padding:22px 24px}
+.sheet p,.loss p{margin-top:7px}
+table{width:100%;border-spacing:0;table-layout:fixed;margin:17px 0 0}
+th,td{text-align:left;padding:10px 8px;font-size:15px;overflow-wrap:anywhere;border-top:1px solid var(--rule);vertical-align:middle}
+th:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0;text-align:right}
+thead th{border-top:0;padding-top:0;color:var(--sub);font-weight:580;font-size:14px}
+thead th:first-child{width:21%}
+thead th:last-child{width:21%}
+tbody th{font-weight:560}
+.ticket{display:inline-block;background:var(--at);font:620 14px/1.45 var(--mono);border-radius:6px;padding:5px 11px;margin:2px 3px 2px 0;max-width:100%}
+.b .ticket{background:var(--bt)}
+.key{display:inline-block;min-width:27px;font:630 14px/1.5 var(--mono)}
+.muted{color:var(--sub)}
+.shared{color:var(--sub);font-size:13px;font-weight:550}
+tr.off td:not(:last-child) .ticket{background:var(--soft);color:var(--sub);text-decoration:line-through}
+tr.off td button{color:var(--warn);border-color:currentColor}
+td button{min-width:92px;padding:6px 9px}
+.controls{padding-top:15px;border-top:1px solid var(--rule)}
+#result{margin-left:auto;font-size:14px;color:var(--sub)}
+#loss{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;margin-top:16px}
+.choice{padding:11px 13px;border-radius:8px;background:var(--soft);border:1px solid transparent}
+.choice.current{border-color:var(--ink);background:var(--card)}
+.choice em{font-style:normal;font-size:14px;color:var(--sub)}
+.choice b{font:650 15px/1.6 var(--mono)}
+.bar{position:relative;overflow:hidden;height:6px;margin-top:8px;background:var(--rule);border-radius:5px}
+.bar i{display:block;height:6px;background:var(--warn)}
+details{margin:21px 1px 12px}
+summary{color:var(--a);font-weight:625;cursor:pointer;width:fit-content}
+details p{margin-top:8px;max-width:90ch;font-size:15px}
+footer{margin-top:20px;border-top:1px solid var(--rule);padding:15px 0 0;font-size:14px;color:var(--sub)}
+@media(max-width:765px){
+main{padding:0 19px 35px}
+.totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{padding:13px 15px;gap:8px}
+.outcome{grid-column:1/-1;display:flex;justify-content:space-between}
+.sheet,.loss{padding:18px}
+#result{margin-left:0}
+}
+@media(max-width:540px){
+main{padding:0 13px 30px}header{padding:12px 0}.top{padding:21px 1px 17px}h1{font-size:32px}
+.brand{font-size:15px;gap:8px}.tools button{padding:6px 12px}
+.stat{padding:12px;gap:6px}.metric{font-size:23px}.metric small{font-size:16px}
+.sheet,.loss{padding:16px 13px}.outcome strong{font-size:17px}
+thead th:first-child{width:23%}thead th:last-child{width:27%}
+td,th{font-size:14px;padding:9px 3px}thead th{font-size:12px}
+td button{min-width:0;padding:5px 6px;width:100%;font-size:13px}
+.ticket{font-size:13px;padding:4px 6px}.shared{font-size:12px;display:block}
+.controls{gap:7px}.controls button{padding:8px 10px}
+#result{width:100%}#loss{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice{padding:9px 10px}.choice b{font-size:14px}.choice em{font-size:13px}
+}
+@media(max-width:365px){
+thead th{font-size:11px}thead th:first-child{width:19%}thead th:last-child{width:26%}
+.sheet{padding:14px 8px}.stat strong{font-size:15px}.stat{padding:10px}
+}
+@media(prefers-color-scheme:dark){
+:root{color-scheme:dark;--page:#101a1b;--ink:#edf4ed;--card:#192828;--rule:#415351;--line:#7c9993;--sub:#bed0c9;--a:#98e6cf;--at:#154942;--b:#bdd6ff;--bt:#273d5e;--soft:#213231;--warn:#ffcca9;--hint:#432719;--focus:#8dc9ff}
+}
+@media print{.tools,.controls,td:last-child,th:last-child{display:none}.stat,.sheet,.loss,.choice{break-inside:avoid}body{background:white}.outcome{color:#000}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><circle cx="13" cy="14" r="11" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="23" cy="14" r="11" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 4a11 11 0 0 1 0 20 11 11 0 0 1 0-20Z" fill="currentColor"/></svg>Deep Brain Research</div>
+  <div class="tools"><button id="lang" lang="zh">中文</button></div>
+</header>
+<section class="top">
+  <div class="kicker" id="scope">Draft citations</div>
+  <h1 id="intro">What if a source drops out?</h1>
+  <p id="lead"></p>
+  <p id="warning" class="alert" hidden></p>
+</section>
+<noscript>This local report requires JavaScript. The overlap command also provides JSON and plain text. 本地交互需要 JavaScript，也可用命令行查看 JSON 与纯文本结果。</noscript>
+<section class="totals" aria-live="polite" aria-atomic="true">
+  <div class="stat" id="aBox"><strong>DeepSeek</strong><span id="a" class="metric"></span><div id="aDots" class="pieces" aria-hidden="true"></div></div>
+  <div class="stat" id="bBox"><strong>Kimi</strong><span id="b" class="metric"></span><div id="bDots" class="pieces" aria-hidden="true"></div></div>
+  <div class="stat outcome" id="status"><strong id="state"></strong><p id="target"></p></div>
+</section>
+<section class="sheet" aria-labelledby="pickTitle">
+  <div class="header"><h2 id="pickTitle"></h2><span id="removed" class="muted"></span></div>
+  <p id="how"></p>
+  <table aria-labelledby="pickTitle">
+    <thead><tr><th id="group" scope="col"></th><th scope="col" class="a">DeepSeek</th><th scope="col" class="b">Kimi</th><th id="action" scope="col"></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="controls"><button id="smallest" class="primary"></button><button id="reset"></button><span id="result"></span></div>
+</section>
+<section class="loss" aria-labelledby="lossTitle">
+  <h2 id="lossTitle"></h2>
+  <p id="lossHint"></p>
+  <div id="loss"></div>
+</section>
+<details id="detail"><summary id="summary"></summary><p id="limits"></p><p id="sharing"></p></details>
+<footer id="foot"></footer>
+</main>
+<script type="application/json" id="snapshot">{"groups":[[["S1"],["S4"]],[["S2"],[]],[[],["S3"]]],"labels":true,"zh":false,"teaching":true,"minimum":2,"budget":1,"gaps":[0,0,0,0],"first":1,"ways":1,"losses":[[0,1],[1,3],[3,3],[1,1]]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const raw=$("snapshot").textContent.trim();
+const report=raw.startsWith("{")?JSON.parse(raw):null;
+if(!report){
+  $("lead").textContent="This is a template. Open the report created by research.py overlap --html. 这是模板，请打开命令生成的报告。";
+  for(const n of document.querySelectorAll(".totals,.sheet,.loss,.tools,details,footer"))n.hidden=true;
+}else{
+  const {groups,labels,minimum,budget,losses,first,ways,gaps}=report;
+  const count=groups.length;
+  const chosen=new Set();
+  const sides=[0,1].map(i=>groups.map(g=>labels?g[i].length:g[i]));
+  const shared=groups.filter((_,i)=>sides[0][i]&&sides[1][i]).length;
+  let zh=location.hash==="#zh"||location.hash!=="#en"&&report.zh;
+  let cursor=-1;
+  const say=(en,cn)=>zh?cn:en;
+  const put=(id,text)=>{$(id).textContent=text};
+  const num=i=>String(i+1).padStart(2,"0");
+  function element(tag,cls,text){
+    const n=document.createElement(tag);
+    if(cls)n.className=cls;
+    if(text!=null)n.textContent=text;
+    return n;
+  }
+  function status(mask){
+    return sides.map(values=>values.reduce((sum,c,i)=>sum+Number(c>0&&!mask.has(i)),0));
+  }
+  // The page checks its own controls against the exact counts in the report.
+  const solutions=[], table=losses.map(()=>[0,0]);
+  for(let bits=0;bits<2**count;bits++){
+    const removed=new Set();
+    for(let i=0;i<count;i++)if(bits & (1<<i))removed.add(i);
+    const bad=status(removed).every(x=>x<minimum);
+    table[removed.size][1]++;
+    if(bad){
+      table[removed.size][0]++;
+      if(removed.size===first)solutions.push(removed);
+    }
+  }
+  if(solutions.length!==ways||JSON.stringify(table)!==JSON.stringify(losses)){
+    put("lead",say("Inconsistent report. Rebuild from the saved review.","计数不一致，请从保存的互审重新生成。"));
+    for(const n of document.querySelectorAll(".totals,.sheet,.loss,.tools,details,footer"))n.hidden=true;
+    throw Error("Report count mismatch");
+  }
+  const baseline=status(new Set());
+  const rows=groups.map((cells,i)=>{
+    const tr=element("tr"),th=element("th");
+    th.scope="row";
+    th.append(element("span","key",num(i)));
+    if(sides[0][i]&&sides[1][i])th.append(element("span","shared"));
+    tr.append(th);
+    for(let j=0;j<2;j++)tr.append(element("td",j?"b":"a"));
+    const button=element("button"),action=element("td");
+    button.onclick=()=>{
+      if(chosen.has(i))chosen.delete(i);else chosen.add(i);
+      cursor=-1;
+      update();
+    };
+    action.append(button);tr.append(action);$("rows").append(tr);
+    return tr;
+  });
+  function legend(){
+    $("loss").replaceChildren(...losses.map(([fails,total],i)=>{
+      const box=element("div","choice"),num=element("div","side"),bar=element("div","bar");
+      num.append(element("em","",say("Remove ","移除 ")+i),element("b","",fails+" / "+total));
+      const fill=element("i");fill.style.width=100*fails/total+"%";bar.append(fill);
+      bar.setAttribute("aria-hidden","true");box.append(num,bar);return box;
+    }));
+  }
+  function metric(id,side,v){
+    $(id).replaceChildren(String(v),element("small","",say(" of "," / ")+baseline[side]));
+    const marks=[];
+    sides[side].forEach((used,i)=>{if(used)marks.push(element("i",chosen.has(i)?"gone":""))});
+    $(id+"Dots").replaceChildren(...(marks.length?marks:[element("i","none")]));
+  }
+  function update(){
+    const [a,b]=status(chosen);
+    metric("a",0,a);metric("b",1,b);
+    const below=Number(a<minimum)+Number(b<minimum);
+    $("status").classList.toggle("warn",below>0);
+    put("state",below===2?say("Both below the minimum","两份都低于下限"):
+        below===1?(a<minimum?"DeepSeek":"Kimi")+say(" below the minimum"," 低于下限"):say("Both meet the minimum","两份都达到下限"));
+    put("target",say("Minimum per draft · ","每份至少 ")+minimum+say(" DOI "+(minimum===1?"group":"groups")," 个 DOI 分组"));
+    put("removed",say("Removed ","已移除 ")+chosen.size+" / "+count);
+    rows.forEach((row,i)=>{
+      const off=chosen.has(i),button=row.querySelector("button");
+      row.classList.toggle("off",off);
+      const verb=off?say("Restore","恢复"):say("Remove","移除");
+      button.textContent=verb;
+      button.setAttribute("aria-label",verb+say(" group ","分组 ")+num(i));
+    });
+    put("smallest",cursor>=0&&ways>1?say("Next smallest set","下一最小组合"):say("Show smallest set","显示最小组合"));
+    $("smallest").disabled=first===0;
+    $("reset").disabled=chosen.size===0;
+    const [fails,total]=losses[chosen.size];
+    put("result",cursor<0?say("Both fall short in ","同时低于下限的组合 ")+fails+" / "+total+say(" cases",""):say("Smallest set ","最小组合 ")+(cursor+1)+" / "+ways);
+    Array.from($("loss").children).forEach((el,i)=>el.classList.toggle("current",i===chosen.size));
+  }
+  function draw(){
+    document.documentElement.lang=say("en","zh-CN");
+    document.title=say("Shared citations","共同引用")+" · Deep Brain Research";
+    $("lang").lang=say("zh","en");put("lang",say("中文","English"));
+    put("scope",report.teaching?say("Teaching example · Handwritten drafts","教学示例 · 手写草稿"):say("Draft citations · Offline report","草稿引用 · 离线报告"));
+    put("intro",say("What if a source drops out?","少一篇文献，会怎样？"));
+    put("lead",say("The two drafts cite "+count+" distinct DOI "+(count===1?"group":"groups")+" with excerpts. "+(shared===1?"One":shared)+" appear"+(shared===1?"s":"")+" in both.",
+                   "两份草稿共引用 "+count+" 个有摘录的 DOI 分组，其中 "+shared+" 个被双方引用。"));
+    const gapsText=[say("metadata only","仅元数据"),say("no usable DOI","无可用 DOI"),say("unknown labels","未知编号"),say("unsupported openings","未识别的引用开头")];
+    $("warning").hidden=!gaps.some(Boolean);
+    put("warning",say("Check omitted references across the drafts. ","请检查两份草稿中未计入的引用。")+gaps.map((n,i)=>n?n+" "+gapsText[i]:"").filter(Boolean).join(" · "));
+    put("pickTitle",say("Remove a DOI group","试着移除一个 DOI 分组"));
+    put("how",!count?say("No cited labels have both a usable DOI and an excerpt.","没有同时具备可用 DOI 和摘录的引用。"):
+        (labels?say("Labels on the same row refer to one DOI. ","同一行的编号指向同一个 DOI。"):
+         say("Cells show how many labels cite the same DOI. ","单元格显示引用同一个 DOI 的编号数量。"))+
+        say("Remove a row to see which drafts rely on it. The original files stay intact.","移除一行会影响所有引用它的草稿，原文件保持不变。"));
+    put("action",say("Action","操作"));put("group",say("Group","分组"));put("reset",say("Restore all","全部恢复"));
+    rows.forEach((row,i)=>{
+      const mark=row.querySelector(".shared");
+      if(mark)mark.textContent=say("Shared","共同");
+      for(let j=0;j<2;j++){
+        const td=row.children[j+1],n=sides[j][i];
+        const fields=labels?groups[i][j]:[String(n)];
+        td.replaceChildren(...(n?fields.map(v=>element("span","ticket",v)):[element("span","muted","—")]));
+      }
+    });
+    put("lossTitle",say("Fewest groups to remove for both to fall short · ","让两份草稿同时低于下限，最少需移除 ")+first+say(""," 组"));
+    put("lossHint",say("Each fraction counts the choices that put both drafts below the minimum, out of all choices of that size. The review budget is "+budget+".",
+                       "每项的分母是该移除数量下的全部组合数，分子是使双方同时低于下限的组合数。设定的移除预算为 "+budget+"。"));
+    put("summary",say("Reading this report","如何解读"));
+    put("limits",say("This checks cited DOI groups with excerpts in the two drafts. Peer critiques and metadata-only citations do not add groups. Counts cannot establish that different DOIs are independent studies or that a claim is correct.",
+                     "这里只核对两份草稿中带摘录的 DOI 分组。互评和仅有元数据的引用不增加计数。不同 DOI 并不保证研究相互独立，计数也无法证明论点正确。"));
+    put("sharing",say("This report omits questions, drafts, titles, excerpts and DOI strings. The grouping pattern can reveal which sources are shared. Review it before sharing.",
+                      "报告省略问题、正文、标题、摘录和 DOI 原文。分组关系仍会透露双方共同引用的情况，请在分享前复查。"));
+    put("foot",say( "Local calculation. No network connection required. ","只核对数量，可离线使用。")+
+               (labels?say("Source labels included.","包含来源编号。"):say("Source labels omitted.","已省略来源编号。")));
+    legend();update();
+  }
+  $("smallest").onclick=()=>{
+    cursor=(cursor+1)%solutions.length;
+    chosen.clear();for(const i of solutions[cursor])chosen.add(i);
+    update();
+  };
+  $("reset").onclick=()=>{chosen.clear();cursor=-1;update()};
+  $("lang").onclick=()=>{zh=!zh;draw()};
+  draw();
+}
+</script>
+</body>
+</html>
